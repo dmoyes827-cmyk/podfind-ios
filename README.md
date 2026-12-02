@@ -17,10 +17,11 @@ The [TestFlight workflow](.github/workflows/testflight-deploy.yml) archives, sig
 exports and uploads the app on pushes to `main` or when run manually from
 **Actions → Deploy to TestFlight → Run workflow**. The first upload must finish
 processing in App Store Connect before it appears in TestFlight; add testers there.
-This repository currently has **no Xcode project**, so the workflow cannot
-successfully deploy until the project and the configuration below are added.
-The deployment job is skipped until the `XCODE_PROJECT` repository variable is
-set; after it is set, any other missing configuration is reported as an error.
+This repository includes a minimal `PodFind.xcodeproj` and shared `PodFind`
+scheme. The workflow uses repository-variable fallbacks for
+`XCODE_PROJECT=PodFind.xcodeproj`, `XCODE_SCHEME=PodFind`, and
+`APP_BUNDLE_ID=com.podfind.app`, so only Apple signing configuration remains
+to be supplied.
 
 ### Prepare the app and Apple credentials
 
@@ -50,9 +51,9 @@ repository variables (not secrets):
 
 | Variable | Value |
 | --- | --- |
-| `XCODE_PROJECT` | Repository-relative path to the `.xcodeproj`, e.g. `PodFind.xcodeproj` |
-| `XCODE_SCHEME` | Name of the shared scheme to archive |
-| `APP_BUNDLE_ID` | App bundle ID, matching the App Store Connect record and profile |
+| `XCODE_PROJECT` | Optional override for the repository-relative `.xcodeproj`; defaults to `PodFind.xcodeproj` |
+| `XCODE_SCHEME` | Optional override for the shared scheme; defaults to `PodFind` |
+| `APP_BUNDLE_ID` | Optional override for the app bundle ID; defaults to `com.podfind.app` and must match the profile |
 | `APPLE_TEAM_ID` | Apple Developer team ID |
 | `BUILD_NUMBER_OFFSET` | Optional non-negative integer, at most six digits; defaults to `0` |
 

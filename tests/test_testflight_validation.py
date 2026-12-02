@@ -35,6 +35,15 @@ def deployment_script():
 
 
 class TestFlightValidationTests(unittest.TestCase):
+    def test_minimal_xcode_project_and_shared_scheme_exist(self):
+        repository = WORKFLOW.resolve().parents[2]
+        self.assertTrue((repository / "PodFind.xcodeproj").is_dir())
+        self.assertTrue(
+            (repository / "PodFind.xcodeproj" / "xcshareddata" / "xcschemes" / "PodFind.xcscheme").is_file()
+        )
+        self.assertIn("PodFind.xcodeproj", WORKFLOW.read_text())
+        self.assertIn("PodFind", WORKFLOW.read_text())
+
     def setUp(self):
         self.temporary_directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary_directory.cleanup)
