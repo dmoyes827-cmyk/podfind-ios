@@ -14,7 +14,6 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ vars.XCODE_PROJECT != '' }}
     runs-on: macos-15
     timeout-minutes: 60
     steps:
@@ -23,9 +22,9 @@ jobs:
       - name: Archive, sign, and upload
         shell: bash
         env:
-          XCODE_PROJECT: ${{ vars.XCODE_PROJECT }}
-          XCODE_SCHEME: ${{ vars.XCODE_SCHEME }}
-          APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID }}
+          XCODE_PROJECT: ${{ vars.XCODE_PROJECT || 'PodFind.xcodeproj' }}
+          XCODE_SCHEME: ${{ vars.XCODE_SCHEME || 'PodFind' }}
+          APP_BUNDLE_ID: ${{ vars.APP_BUNDLE_ID || 'com.podfind.app' }}
           APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
           BUILD_NUMBER_OFFSET: ${{ vars.BUILD_NUMBER_OFFSET || '0' }}
           CERTIFICATE_BASE64: ${{ secrets.APPLE_DISTRIBUTION_CERTIFICATE_BASE64 }}
